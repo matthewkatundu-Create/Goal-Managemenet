@@ -1,0 +1,14 @@
+// use prisma-8
+
+capabilities {
+  +mariadb10_11
+  +mariadbDriver
+}
+
+model Goal {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
