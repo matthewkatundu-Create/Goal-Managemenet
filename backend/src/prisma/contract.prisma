@@ -1,14 +1,242 @@
 // use prisma-8
+// Models for SRS v1.2 on MariaDB
 
 capabilities {
   +mariadb10_11
   +mariadbDriver
 }
 
+enum GroupRole {
+  @@type("mysql/text@1")
+  LEADER = "LEADER"
+  MEMBER = "MEMBER"
+}
+
+enum InvitationStatus {
+  @@type("mysql/text@1")
+  PENDING = "PENDING"
+  ACCEPTED = "ACCEPTED"
+  DECLINED = "DECLINED"
+}
+
+enum TrackingMethod {
+  @@type("mysql/text@1")
+  MILESTONE = "MILESTONE"
+  NUMERIC = "NUMERIC"
+  PERCENTAGE = "PERCENTAGE"
+}
+
+enum GoalStatus {
+  @@type("mysql/text@1")
+  NOT_STARTED = "NOT_STARTED"
+  IN_PROGRESS = "IN_PROGRESS"
+  COMPLETED = "COMPLETED"
+}
+
+enum NotificationType {
+  @@type("mysql/text@1")
+  MONTHLY_REMINDER = "MONTHLY_REMINDER"
+  GROUP_INVITATION = "GROUP_INVITATION"
+  NEW_COMMENT = "NEW_COMMENT"
+  WRAP_UP_READY = "WRAP_UP_READY"
+}
+
+model User {
+  id                 String   @id @onCreate(uuid())
+  name               String
+  email              String   @unique
+  passwordHash       String
+  theme              String   @default("light")
+  timezone           String   @default("Africa/Blantyre")
+  emailNotifications Boolean  @default(false)
+  discoveryOptIn     Boolean  @default(false)
+  createdAt          temporal.CreatedAt
+  updatedAt          temporal.UpdatedAt
+
+  resetTokens         PasswordResetToken[]
+  ledGroups           Group[]
+  memberships         GroupMembership[]
+  invitationsReceived GroupInvitation[]     @relation("Invitee")
+  invitationsSent     GroupInvitation[]     @relation("Inviter")
+  goals               Goal[]
+  progressUpdates     ProgressUpdate[]
+  comments            Comment[]
+  notifications       Notification[]
+  messagesSent        IntroductoryMessage[] @relation("Sender")
+  messagesReceived    IntroductoryMessage[] @relation("Recipient")
+
+  @@map("users")
+}
+
+model PasswordResetToken {
+  id        String    @id @onCreate(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt temporal.CreatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_reset_tokens")
+}
+
+model Group {
+  id          String   @id @onCreate(uuid())
+  name        String
+  description String(storage: text)?
+  leaderId    String
+  createdAt   temporal.CreatedAt
+  updatedAt   temporal.UpdatedAt
+
+  leader      User              @relation(fields: [leaderId], references: [id])
+  memberships GroupMembership[]
+  invitations GroupInvitation[]
+  goals       Goal[]
+
+  @@map("user_groups")
+}
+
+model GroupMembership {
+  id       String    @id @onCreate(uuid())
+  groupId  String
+  userId   String
+  role     GroupRole @default(MEMBER)
+  joinedAt temporal.CreatedAt
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@map("group_memberships")
+}
+
+model GroupInvitation {
+  id          String           @id @onCreate(uuid())
+  groupId     String
+  inviteeId   String
+  inviterId   String
+  status      InvitationStatus @default(PENDING)
+  createdAt   temporal.CreatedAt
+  respondedAt DateTime?
+
+  group   Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  invitee User  @relation("Invitee", fields: [inviteeId], references: [id], onDelete: Cascade)
+  inviter User  @relation("Inviter", fields: [inviterId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, inviteeId])
+  @@map("group_invitations")
+}
+
 model Goal {
-  id          Int      @id @default(autoincrement())
+  id             String         @id @onCreate(uuid())
+  ownerId        String
+  groupId        String?
+  sourceGoalId   String?
+  title          String
+  description    String(storage: text)?
+  category       String
+  year           Int
+  startDate      Date
+  targetDate     Date
+  trackingMethod TrackingMethod
+  targetValue    Decimal(precision: 12, scale: 2)?       
+  currentValue   Decimal(precision: 12, scale: 2)?       
+  progress       Decimal(precision: 5, scale: 2)        @default(0) 
+  status         GoalStatus     @default(NOT_STARTED)
+  completedAt    DateTime?
+  deletedAt      DateTime?
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+
+  owner        User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  group        Group?           @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  sourceGoal   Goal?            @relation("CarriedForward", fields: [sourceGoalId], references: [id], onDelete: SetNull)
+  carriedGoals Goal[]           @relation("CarriedForward")
+  milestones   Milestone[]
+  updates      ProgressUpdate[]
+
+  @@index([ownerId, year])
+  @@index([groupId])
+  @@index([category])
+  @@index([deletedAt])
+  @@map("goals")
+}
+
+model Milestone {
+  id          String    @id @onCreate(uuid())
+  goalId      String
   title       String
-  description String?
-  completed   Boolean  @default(false)
-  createdAt   DateTime @default(now())
+  position    Int
+  completedAt DateTime?
+  createdAt   temporal.CreatedAt
+
+  goal Goal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId, position])
+  @@map("milestones")
+}
+
+model ProgressUpdate {
+  id            String   @id @onCreate(uuid())
+  goalId        String
+  submittedById String
+  value         Decimal(precision: 12, scale: 2)? 
+  percentage    Decimal(precision: 5, scale: 2)  
+  note          String(storage: text)?
+  createdAt     temporal.CreatedAt
+
+  goal        Goal      @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  submittedBy User      @relation(fields: [submittedById], references: [id])
+  comments    Comment[]
+
+  @@index([goalId, createdAt])
+  @@map("progress_updates")
+}
+
+model Comment {
+  id               String    @id @onCreate(uuid())
+  progressUpdateId String
+  authorId         String
+  content          String(storage: text)
+  createdAt        temporal.CreatedAt
+  editedAt         DateTime?
+
+  progressUpdate ProgressUpdate @relation(fields: [progressUpdateId], references: [id], onDelete: Cascade)
+  author         User           @relation(fields: [authorId], references: [id])
+
+  @@index([progressUpdateId])
+  @@map("comments")
+}
+
+model Notification {
+  id        String           @id @onCreate(uuid())
+  userId    String
+  type      NotificationType
+  message   String(storage: text)
+  relatedId String?
+  // For reminders: "userId:YYYY-MM". Leave null for other types.
+  dedupeKey String?          @unique
+  readAt    DateTime?
+  createdAt temporal.CreatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model IntroductoryMessage {
+  id          String   @id @onCreate(uuid())
+  senderId    String
+  recipientId String
+  // The two user ids, sorted and joined with ":"
+  pairKey     String   @unique
+  content     String(storage: text)
+  createdAt   temporal.CreatedAt
+
+  sender    User @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient User @relation("Recipient", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@map("introductory_messages")
 }

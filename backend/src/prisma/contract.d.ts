@@ -17,8 +17,9 @@ import type {
 } from '@prisma/orm-mariadb/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'82616404f6def891834242c2f85662b0ab901b163275892a9fcd4501b6e97619'>;
-export type ExecutionHash = ExecutionHashBase<string>;
+  StorageHashBase<'591060f128c5ba98eebe424cfd2d9e0f2135d938c7c90b2143c0c2dc9d67900d'>;
+export type ExecutionHash =
+  ExecutionHashBase<'4ed3362e8992c30a6dffee0b72a3945fe41b1fb684708c017d0ec87d2cff442e'>;
 export type ProfileHash =
   ProfileHashBase<'0e8ffed86522284e9c730b79f48c7d1dac389ab8d1782194341d688be0542cee'>;
 
@@ -198,7 +199,41 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
   : Encoded;
 type ParameterizedOutputTypeFunctions = never;
 
-type FieldTypeOverrides = {};
+type FieldTypeOverrides = {
+  readonly unbound: {
+    readonly models: {
+      readonly Goal: {
+        readonly status: {
+          readonly output: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
+          readonly input: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
+        };
+        readonly trackingMethod: {
+          readonly output: 'MILESTONE' | 'NUMERIC' | 'PERCENTAGE';
+          readonly input: 'MILESTONE' | 'NUMERIC' | 'PERCENTAGE';
+        };
+      };
+      readonly GroupInvitation: {
+        readonly status: {
+          readonly output: 'PENDING' | 'ACCEPTED' | 'DECLINED';
+          readonly input: 'PENDING' | 'ACCEPTED' | 'DECLINED';
+        };
+      };
+      readonly GroupMembership: {
+        readonly role: {
+          readonly output: 'LEADER' | 'MEMBER';
+          readonly input: 'LEADER' | 'MEMBER';
+        };
+      };
+      readonly Notification: {
+        readonly type: {
+          readonly output:
+            'MONTHLY_REMINDER' | 'GROUP_INVITATION' | 'NEW_COMMENT' | 'WRAP_UP_READY';
+          readonly input: 'MONTHLY_REMINDER' | 'GROUP_INVITATION' | 'NEW_COMMENT' | 'WRAP_UP_READY';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -215,7 +250,35 @@ export type FieldInputTypes = FieldTypesFromDomain<
   'input',
   ContractBase['storage']['namespaces']
 >;
-type ColumnTypeOverrides = {};
+type ColumnTypeOverrides = {
+  readonly unbound: {
+    readonly goals: {
+      readonly status: {
+        readonly output: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
+        readonly input: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
+      };
+      readonly trackingMethod: {
+        readonly output: 'MILESTONE' | 'NUMERIC' | 'PERCENTAGE';
+        readonly input: 'MILESTONE' | 'NUMERIC' | 'PERCENTAGE';
+      };
+    };
+    readonly group_invitations: {
+      readonly status: {
+        readonly output: 'PENDING' | 'ACCEPTED' | 'DECLINED';
+        readonly input: 'PENDING' | 'ACCEPTED' | 'DECLINED';
+      };
+    };
+    readonly group_memberships: {
+      readonly role: { readonly output: 'LEADER' | 'MEMBER'; readonly input: 'LEADER' | 'MEMBER' };
+    };
+    readonly notifications: {
+      readonly type: {
+        readonly output: 'MONTHLY_REMINDER' | 'GROUP_INVITATION' | 'NEW_COMMENT' | 'WRAP_UP_READY';
+        readonly input: 'MONTHLY_REMINDER' | 'GROUP_INVITATION' | 'NEW_COMMENT' | 'WRAP_UP_READY';
+      };
+    };
+  };
+};
 export type StorageColumnTypes = ColumnTypesFromStorage<
   ContractBase['storage'],
   CodecTypes,
@@ -232,18 +295,187 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type Comment = {
+    authorId: FieldOutputTypes['unbound']['Comment']['authorId'];
+    content: FieldOutputTypes['unbound']['Comment']['content'];
+    createdAt: FieldOutputTypes['unbound']['Comment']['createdAt'];
+    editedAt: FieldOutputTypes['unbound']['Comment']['editedAt'];
+    id: FieldOutputTypes['unbound']['Comment']['id'];
+    progressUpdateId: FieldOutputTypes['unbound']['Comment']['progressUpdateId'];
+    author: User;
+    progressUpdate: ProgressUpdate;
+    readonly [RelationKeys]?: 'author' | 'progressUpdate';
+  };
   export type Goal = {
-    completed: FieldOutputTypes['unbound']['Goal']['completed'];
+    category: FieldOutputTypes['unbound']['Goal']['category'];
+    completedAt: FieldOutputTypes['unbound']['Goal']['completedAt'];
     createdAt: FieldOutputTypes['unbound']['Goal']['createdAt'];
+    currentValue: FieldOutputTypes['unbound']['Goal']['currentValue'];
+    deletedAt: FieldOutputTypes['unbound']['Goal']['deletedAt'];
     description: FieldOutputTypes['unbound']['Goal']['description'];
+    groupId: FieldOutputTypes['unbound']['Goal']['groupId'];
     id: FieldOutputTypes['unbound']['Goal']['id'];
+    ownerId: FieldOutputTypes['unbound']['Goal']['ownerId'];
+    progress: FieldOutputTypes['unbound']['Goal']['progress'];
+    sourceGoalId: FieldOutputTypes['unbound']['Goal']['sourceGoalId'];
+    startDate: FieldOutputTypes['unbound']['Goal']['startDate'];
+    status: FieldOutputTypes['unbound']['Goal']['status'];
+    targetDate: FieldOutputTypes['unbound']['Goal']['targetDate'];
+    targetValue: FieldOutputTypes['unbound']['Goal']['targetValue'];
     title: FieldOutputTypes['unbound']['Goal']['title'];
-    readonly [RelationKeys]?: never;
+    trackingMethod: FieldOutputTypes['unbound']['Goal']['trackingMethod'];
+    updatedAt: FieldOutputTypes['unbound']['Goal']['updatedAt'];
+    year: FieldOutputTypes['unbound']['Goal']['year'];
+    carriedGoals: Goal[];
+    group: Group | null;
+    milestones: Milestone[];
+    owner: User;
+    sourceGoal: Goal | null;
+    updates: ProgressUpdate[];
+    readonly [RelationKeys]?:
+      'carriedGoals' | 'group' | 'milestones' | 'owner' | 'sourceGoal' | 'updates';
+  };
+  export type Group = {
+    createdAt: FieldOutputTypes['unbound']['Group']['createdAt'];
+    description: FieldOutputTypes['unbound']['Group']['description'];
+    id: FieldOutputTypes['unbound']['Group']['id'];
+    leaderId: FieldOutputTypes['unbound']['Group']['leaderId'];
+    name: FieldOutputTypes['unbound']['Group']['name'];
+    updatedAt: FieldOutputTypes['unbound']['Group']['updatedAt'];
+    goals: Goal[];
+    invitations: GroupInvitation[];
+    leader: User;
+    memberships: GroupMembership[];
+    readonly [RelationKeys]?: 'goals' | 'invitations' | 'leader' | 'memberships';
+  };
+  export type GroupInvitation = {
+    createdAt: FieldOutputTypes['unbound']['GroupInvitation']['createdAt'];
+    groupId: FieldOutputTypes['unbound']['GroupInvitation']['groupId'];
+    id: FieldOutputTypes['unbound']['GroupInvitation']['id'];
+    inviteeId: FieldOutputTypes['unbound']['GroupInvitation']['inviteeId'];
+    inviterId: FieldOutputTypes['unbound']['GroupInvitation']['inviterId'];
+    respondedAt: FieldOutputTypes['unbound']['GroupInvitation']['respondedAt'];
+    status: FieldOutputTypes['unbound']['GroupInvitation']['status'];
+    group: Group;
+    invitee: User;
+    inviter: User;
+    readonly [RelationKeys]?: 'group' | 'invitee' | 'inviter';
+  };
+  export type GroupMembership = {
+    groupId: FieldOutputTypes['unbound']['GroupMembership']['groupId'];
+    id: FieldOutputTypes['unbound']['GroupMembership']['id'];
+    joinedAt: FieldOutputTypes['unbound']['GroupMembership']['joinedAt'];
+    role: FieldOutputTypes['unbound']['GroupMembership']['role'];
+    userId: FieldOutputTypes['unbound']['GroupMembership']['userId'];
+    group: Group;
+    user: User;
+    readonly [RelationKeys]?: 'group' | 'user';
+  };
+  export type IntroductoryMessage = {
+    content: FieldOutputTypes['unbound']['IntroductoryMessage']['content'];
+    createdAt: FieldOutputTypes['unbound']['IntroductoryMessage']['createdAt'];
+    id: FieldOutputTypes['unbound']['IntroductoryMessage']['id'];
+    pairKey: FieldOutputTypes['unbound']['IntroductoryMessage']['pairKey'];
+    recipientId: FieldOutputTypes['unbound']['IntroductoryMessage']['recipientId'];
+    senderId: FieldOutputTypes['unbound']['IntroductoryMessage']['senderId'];
+    recipient: User;
+    sender: User;
+    readonly [RelationKeys]?: 'recipient' | 'sender';
+  };
+  export type Milestone = {
+    completedAt: FieldOutputTypes['unbound']['Milestone']['completedAt'];
+    createdAt: FieldOutputTypes['unbound']['Milestone']['createdAt'];
+    goalId: FieldOutputTypes['unbound']['Milestone']['goalId'];
+    id: FieldOutputTypes['unbound']['Milestone']['id'];
+    position: FieldOutputTypes['unbound']['Milestone']['position'];
+    title: FieldOutputTypes['unbound']['Milestone']['title'];
+    goal: Goal;
+    readonly [RelationKeys]?: 'goal';
+  };
+  export type Notification = {
+    createdAt: FieldOutputTypes['unbound']['Notification']['createdAt'];
+    dedupeKey: FieldOutputTypes['unbound']['Notification']['dedupeKey'];
+    id: FieldOutputTypes['unbound']['Notification']['id'];
+    message: FieldOutputTypes['unbound']['Notification']['message'];
+    readAt: FieldOutputTypes['unbound']['Notification']['readAt'];
+    relatedId: FieldOutputTypes['unbound']['Notification']['relatedId'];
+    type: FieldOutputTypes['unbound']['Notification']['type'];
+    userId: FieldOutputTypes['unbound']['Notification']['userId'];
+    user: User;
+    readonly [RelationKeys]?: 'user';
+  };
+  export type PasswordResetToken = {
+    createdAt: FieldOutputTypes['unbound']['PasswordResetToken']['createdAt'];
+    expiresAt: FieldOutputTypes['unbound']['PasswordResetToken']['expiresAt'];
+    id: FieldOutputTypes['unbound']['PasswordResetToken']['id'];
+    tokenHash: FieldOutputTypes['unbound']['PasswordResetToken']['tokenHash'];
+    usedAt: FieldOutputTypes['unbound']['PasswordResetToken']['usedAt'];
+    userId: FieldOutputTypes['unbound']['PasswordResetToken']['userId'];
+    user: User;
+    readonly [RelationKeys]?: 'user';
+  };
+  export type ProgressUpdate = {
+    createdAt: FieldOutputTypes['unbound']['ProgressUpdate']['createdAt'];
+    goalId: FieldOutputTypes['unbound']['ProgressUpdate']['goalId'];
+    id: FieldOutputTypes['unbound']['ProgressUpdate']['id'];
+    note: FieldOutputTypes['unbound']['ProgressUpdate']['note'];
+    percentage: FieldOutputTypes['unbound']['ProgressUpdate']['percentage'];
+    submittedById: FieldOutputTypes['unbound']['ProgressUpdate']['submittedById'];
+    value: FieldOutputTypes['unbound']['ProgressUpdate']['value'];
+    comments: Comment[];
+    goal: Goal;
+    submittedBy: User;
+    readonly [RelationKeys]?: 'comments' | 'goal' | 'submittedBy';
+  };
+  export type User = {
+    createdAt: FieldOutputTypes['unbound']['User']['createdAt'];
+    discoveryOptIn: FieldOutputTypes['unbound']['User']['discoveryOptIn'];
+    email: FieldOutputTypes['unbound']['User']['email'];
+    emailNotifications: FieldOutputTypes['unbound']['User']['emailNotifications'];
+    id: FieldOutputTypes['unbound']['User']['id'];
+    name: FieldOutputTypes['unbound']['User']['name'];
+    passwordHash: FieldOutputTypes['unbound']['User']['passwordHash'];
+    theme: FieldOutputTypes['unbound']['User']['theme'];
+    timezone: FieldOutputTypes['unbound']['User']['timezone'];
+    updatedAt: FieldOutputTypes['unbound']['User']['updatedAt'];
+    comments: Comment[];
+    goals: Goal[];
+    invitationsReceived: GroupInvitation[];
+    invitationsSent: GroupInvitation[];
+    ledGroups: Group[];
+    memberships: GroupMembership[];
+    messagesReceived: IntroductoryMessage[];
+    messagesSent: IntroductoryMessage[];
+    notifications: Notification[];
+    progressUpdates: ProgressUpdate[];
+    resetTokens: PasswordResetToken[];
+    readonly [RelationKeys]?:
+      | 'comments'
+      | 'goals'
+      | 'invitationsReceived'
+      | 'invitationsSent'
+      | 'ledGroups'
+      | 'memberships'
+      | 'messagesReceived'
+      | 'messagesSent'
+      | 'notifications'
+      | 'progressUpdates'
+      | 'resetTokens';
   };
 }
 
 export declare const models: {
+  Comment: Models.Comment;
   Goal: Models.Goal;
+  Group: Models.Group;
+  GroupInvitation: Models.GroupInvitation;
+  GroupMembership: Models.GroupMembership;
+  IntroductoryMessage: Models.IntroductoryMessage;
+  Milestone: Models.Milestone;
+  Notification: Models.Notification;
+  PasswordResetToken: Models.PasswordResetToken;
+  ProgressUpdate: Models.ProgressUpdate;
+  User: Models.User;
 };
 
 export type TypeMaps = TypeMapsType<
@@ -264,27 +496,137 @@ type ContractBase = Omit<
         readonly kind: 'mysql-namespace';
         readonly entries: {
           readonly table: {
-            readonly Goal: {
+            readonly comments: {
               columns: {
-                readonly completed: {
-                  readonly dataType: 'mysql/boolean';
-                  readonly codecId: 'mysql/boolean@1';
+                readonly authorId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'mysql/boolean@1', false>;
-                  };
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly content: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly createdAt: {
                   readonly dataType: 'mysql/datetime';
                   readonly codecId: 'mysql/datetime@1';
                   readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly editedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly progressUpdateId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'comments_authorId_idx_e47547ed';
+                  readonly prefix: 'comments_authorId_idx';
+                  readonly columns: readonly ['authorId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'comments_progressUpdateId_idx_cc3fcbe3';
+                  readonly prefix: 'comments_progressUpdateId_idx';
+                  readonly columns: readonly ['progressUpdateId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'comments';
+                    readonly columns: readonly ['authorId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'comments';
+                    readonly columns: readonly ['progressUpdateId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'progress_updates';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly goals: {
+              columns: {
+                readonly category: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly completedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly currentValue: {
+                  readonly dataType: 'mysql/decimal';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly deletedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
                 readonly description: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly groupId: {
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: true;
@@ -292,13 +634,493 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly ownerId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly progress: {
+                  readonly dataType: 'mysql/decimal';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'mysql/decimal-bignumber@1', '0.00'>;
+                  };
+                  readonly typeParams: { readonly precision: 5; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly sourceGoalId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly startDate: {
+                  readonly dataType: 'mysql/date';
+                  readonly codecId: 'mysql/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'mysql/text@1', 'NOT_STARTED'>;
+                  };
+                  readonly many: false;
+                };
+                readonly targetDate: {
+                  readonly dataType: 'mysql/date';
+                  readonly codecId: 'mysql/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly targetValue: {
+                  readonly dataType: 'mysql/decimal';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly trackingMethod: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly year: {
                   readonly dataType: 'mysql/int';
                   readonly codecId: 'mysql/int@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'goals_category_idx_f2600f8e';
+                  readonly prefix: 'goals_category_idx';
+                  readonly columns: readonly ['category'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'goals_deletedAt_idx_a39f721c';
+                  readonly prefix: 'goals_deletedAt_idx';
+                  readonly columns: readonly ['deletedAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'goals_groupId_idx_e2fb5578';
+                  readonly prefix: 'goals_groupId_idx';
+                  readonly columns: readonly ['groupId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'goals_ownerId_idx_e2d0c1ef';
+                  readonly prefix: 'goals_ownerId_idx';
+                  readonly columns: readonly ['ownerId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'goals_ownerId_year_idx_9aba8f98';
+                  readonly prefix: 'goals_ownerId_year_idx';
+                  readonly columns: readonly ['ownerId', 'year'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'goals_sourceGoalId_idx_20bfe6ca';
+                  readonly prefix: 'goals_sourceGoalId_idx';
+                  readonly columns: readonly ['sourceGoalId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'goals';
+                    readonly columns: readonly ['groupId'];
                   };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'user_groups';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'goals';
+                    readonly columns: readonly ['ownerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'goals';
+                    readonly columns: readonly ['sourceGoalId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'goals';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly group_invitations: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly groupId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly inviteeId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly inviterId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly respondedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'mysql/text@1', 'PENDING'>;
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['groupId', 'inviteeId'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'group_invitations_groupId_idx_e2fb5578';
+                  readonly prefix: 'group_invitations_groupId_idx';
+                  readonly columns: readonly ['groupId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'group_invitations_inviteeId_idx_3a8b78f7';
+                  readonly prefix: 'group_invitations_inviteeId_idx';
+                  readonly columns: readonly ['inviteeId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'group_invitations_inviterId_idx_c2d8c6d6';
+                  readonly prefix: 'group_invitations_inviterId_idx';
+                  readonly columns: readonly ['inviterId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'group_invitations';
+                    readonly columns: readonly ['groupId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'user_groups';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'group_invitations';
+                    readonly columns: readonly ['inviteeId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'group_invitations';
+                    readonly columns: readonly ['inviterId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly group_memberships: {
+              columns: {
+                readonly groupId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly joinedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly role: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'mysql/text@1', 'MEMBER'>;
+                  };
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['groupId', 'userId'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'group_memberships_groupId_idx_e2fb5578';
+                  readonly prefix: 'group_memberships_groupId_idx';
+                  readonly columns: readonly ['groupId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'group_memberships_userId_idx_a489d58a';
+                  readonly prefix: 'group_memberships_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'group_memberships';
+                    readonly columns: readonly ['groupId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'user_groups';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'group_memberships';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly introductory_messages: {
+              columns: {
+                readonly content: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly pairKey: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly recipientId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly senderId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['pairKey'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'introductory_messages_recipientId_idx_c9527cf8';
+                  readonly prefix: 'introductory_messages_recipientId_idx';
+                  readonly columns: readonly ['recipientId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'introductory_messages_senderId_idx_4689c490';
+                  readonly prefix: 'introductory_messages_senderId_idx';
+                  readonly columns: readonly ['senderId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'introductory_messages';
+                    readonly columns: readonly ['recipientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'introductory_messages';
+                    readonly columns: readonly ['senderId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly milestones: {
+              columns: {
+                readonly completedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly goalId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly position: {
+                  readonly dataType: 'mysql/int';
+                  readonly codecId: 'mysql/int@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly title: {
@@ -311,8 +1133,480 @@ type ContractBase = Omit<
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'milestones_goalId_idx_8733343e';
+                  readonly prefix: 'milestones_goalId_idx';
+                  readonly columns: readonly ['goalId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'milestones_goalId_position_idx_dadd7f72';
+                  readonly prefix: 'milestones_goalId_position_idx';
+                  readonly columns: readonly ['goalId', 'position'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'milestones';
+                    readonly columns: readonly ['goalId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'goals';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly notifications: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly dedupeKey: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly message: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly readAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly relatedId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly type: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['dedupeKey'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'notifications_userId_idx_a489d58a';
+                  readonly prefix: 'notifications_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'notifications_userId_readAt_idx_8bd92969';
+                  readonly prefix: 'notifications_userId_readAt_idx';
+                  readonly columns: readonly ['userId', 'readAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'notifications';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly password_reset_tokens: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly expiresAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly tokenHash: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly usedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['tokenHash'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'password_reset_tokens_userId_idx_a489d58a';
+                  readonly prefix: 'password_reset_tokens_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'password_reset_tokens';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly progress_updates: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly goalId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly note: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly percentage: {
+                  readonly dataType: 'mysql/decimal';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 5; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly submittedById: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly value: {
+                  readonly dataType: 'mysql/decimal';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'progress_updates_goalId_createdAt_idx_5bc5b4c0';
+                  readonly prefix: 'progress_updates_goalId_createdAt_idx';
+                  readonly columns: readonly ['goalId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'progress_updates_goalId_idx_8733343e';
+                  readonly prefix: 'progress_updates_goalId_idx';
+                  readonly columns: readonly ['goalId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'progress_updates_submittedById_idx_89341c73';
+                  readonly prefix: 'progress_updates_submittedById_idx';
+                  readonly columns: readonly ['submittedById'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'progress_updates';
+                    readonly columns: readonly ['goalId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'goals';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'progress_updates';
+                    readonly columns: readonly ['submittedById'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly user_groups: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'mysql/text';
+                  readonly codecId: 'mysql/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly leaderId: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'user_groups_leaderId_idx_f25e7cb1';
+                  readonly prefix: 'user_groups_leaderId_idx';
+                  readonly columns: readonly ['leaderId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'user_groups';
+                    readonly columns: readonly ['leaderId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'unbound' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly users: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly discoveryOptIn: {
+                  readonly dataType: 'mysql/boolean';
+                  readonly codecId: 'mysql/boolean@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'mysql/boolean@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly emailNotifications: {
+                  readonly dataType: 'mysql/boolean';
+                  readonly codecId: 'mysql/boolean@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'mysql/boolean@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly passwordHash: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly theme: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'sql/varchar@1', 'light'>;
+                  };
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly timezone: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'sql/varchar@1', 'Africa/Blantyre'>;
+                  };
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['email'] }];
               indexes: readonly [];
               foreignKeys: readonly [];
+            };
+          };
+          readonly valueSet: {
+            readonly GoalStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'];
+            };
+            readonly GroupRole: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['LEADER', 'MEMBER'];
+            };
+            readonly InvitationStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'ACCEPTED', 'DECLINED'];
+            };
+            readonly NotificationType: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'MONTHLY_REMINDER',
+                'GROUP_INVITATION',
+                'NEW_COMMENT',
+                'WRAP_UP_READY',
+              ];
+            };
+            readonly TrackingMethod: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['MILESTONE', 'NUMERIC', 'PERCENTAGE'];
             };
           };
         };
@@ -325,18 +1619,359 @@ type ContractBase = Omit<
   readonly target: 'mariadb';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Goal: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Goal' };
+    readonly comments: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Comment' };
+    readonly goals: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Goal' };
+    readonly group_invitations: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'GroupInvitation';
+    };
+    readonly group_memberships: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'GroupMembership';
+    };
+    readonly introductory_messages: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'IntroductoryMessage';
+    };
+    readonly milestones: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'Milestone';
+    };
+    readonly notifications: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'Notification';
+    };
+    readonly password_reset_tokens: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'PasswordResetToken';
+    };
+    readonly progress_updates: {
+      readonly namespace: 'unbound' & NamespaceId;
+      readonly model: 'ProgressUpdate';
+    };
+    readonly user_groups: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Group' };
+    readonly users: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly unbound: {
         readonly models: {
+          readonly Comment: {
+            readonly fields: {
+              readonly authorId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly content: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly editedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly progressUpdateId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly author: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['authorId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly progressUpdate: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'ProgressUpdate';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['progressUpdateId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'comments';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly authorId: { readonly column: 'authorId' };
+                readonly content: { readonly column: 'content' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly editedAt: { readonly column: 'editedAt' };
+                readonly id: { readonly column: 'id' };
+                readonly progressUpdateId: { readonly column: 'progressUpdateId' };
+              };
+            };
+          };
           readonly Goal: {
             readonly fields: {
-              readonly completed: {
+              readonly category: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/boolean@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
               };
+              readonly completedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly currentValue: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                };
+              };
+              readonly deletedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly groupId: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly ownerId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly progress: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly typeParams: { readonly precision: 5; readonly scale: 2 };
+                };
+              };
+              readonly sourceGoalId: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly startDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/date-string@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly targetDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/date-string@1' };
+              };
+              readonly targetValue: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly trackingMethod: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly year: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/int@1' };
+              };
+            };
+            readonly relations: {
+              readonly carriedGoals: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Goal';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['sourceGoalId'];
+                };
+              };
+              readonly group: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Group';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['groupId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly milestones: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Milestone';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['goalId'];
+                };
+              };
+              readonly owner: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['ownerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly sourceGoal: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Goal';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['sourceGoalId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly updates: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'ProgressUpdate';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['goalId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'goals';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly category: { readonly column: 'category' };
+                readonly completedAt: { readonly column: 'completedAt' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly currentValue: { readonly column: 'currentValue' };
+                readonly deletedAt: { readonly column: 'deletedAt' };
+                readonly description: { readonly column: 'description' };
+                readonly groupId: { readonly column: 'groupId' };
+                readonly id: { readonly column: 'id' };
+                readonly ownerId: { readonly column: 'ownerId' };
+                readonly progress: { readonly column: 'progress' };
+                readonly sourceGoalId: { readonly column: 'sourceGoalId' };
+                readonly startDate: { readonly column: 'startDate' };
+                readonly status: { readonly column: 'status' };
+                readonly targetDate: { readonly column: 'targetDate' };
+                readonly targetValue: { readonly column: 'targetValue' };
+                readonly title: { readonly column: 'title' };
+                readonly trackingMethod: { readonly column: 'trackingMethod' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly year: { readonly column: 'year' };
+              };
+            };
+          };
+          readonly Group: {
+            readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -347,6 +1982,113 @@ type ContractBase = Omit<
               };
               readonly description: {
                 readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly leaderId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly goals: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Goal';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['groupId'];
+                };
+              };
+              readonly invitations: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'GroupInvitation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['groupId'];
+                };
+              };
+              readonly leader: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['leaderId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly memberships: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'GroupMembership';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['groupId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'user_groups';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly description: { readonly column: 'description' };
+                readonly id: { readonly column: 'id' };
+                readonly leaderId: { readonly column: 'leaderId' };
+                readonly name: { readonly column: 'name' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly GroupInvitation: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly groupId: {
+                readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
                   readonly codecId: 'sql/varchar@1';
@@ -354,6 +2096,292 @@ type ContractBase = Omit<
                 };
               };
               readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly inviteeId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly inviterId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly respondedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly group: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Group';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['groupId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly invitee: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['inviteeId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly inviter: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['inviterId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'group_invitations';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly groupId: { readonly column: 'groupId' };
+                readonly id: { readonly column: 'id' };
+                readonly inviteeId: { readonly column: 'inviteeId' };
+                readonly inviterId: { readonly column: 'inviterId' };
+                readonly respondedAt: { readonly column: 'respondedAt' };
+                readonly status: { readonly column: 'status' };
+              };
+            };
+          };
+          readonly GroupMembership: {
+            readonly fields: {
+              readonly groupId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly joinedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly group: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Group';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['groupId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly user: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'group_memberships';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly groupId: { readonly column: 'groupId' };
+                readonly id: { readonly column: 'id' };
+                readonly joinedAt: { readonly column: 'joinedAt' };
+                readonly role: { readonly column: 'role' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
+          readonly IntroductoryMessage: {
+            readonly fields: {
+              readonly content: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly pairKey: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly recipientId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly senderId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly recipient: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['recipientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly sender: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['senderId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'introductory_messages';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly content: { readonly column: 'content' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly pairKey: { readonly column: 'pairKey' };
+                readonly recipientId: { readonly column: 'recipientId' };
+                readonly senderId: { readonly column: 'senderId' };
+              };
+            };
+          };
+          readonly Milestone: {
+            readonly fields: {
+              readonly completedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly goalId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly position: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/int@1' };
               };
@@ -366,19 +2394,589 @@ type ContractBase = Omit<
                 };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly goal: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Goal';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['goalId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
             readonly storage: {
-              readonly table: 'Goal';
+              readonly table: 'milestones';
               readonly namespaceId: 'unbound';
               readonly fields: {
-                readonly completed: { readonly column: 'completed' };
+                readonly completedAt: { readonly column: 'completedAt' };
                 readonly createdAt: { readonly column: 'createdAt' };
-                readonly description: { readonly column: 'description' };
+                readonly goalId: { readonly column: 'goalId' };
                 readonly id: { readonly column: 'id' };
+                readonly position: { readonly column: 'position' };
                 readonly title: { readonly column: 'title' };
               };
             };
           };
+          readonly Notification: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly dedupeKey: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly message: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly readAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly relatedId: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly type: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'notifications';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly dedupeKey: { readonly column: 'dedupeKey' };
+                readonly id: { readonly column: 'id' };
+                readonly message: { readonly column: 'message' };
+                readonly readAt: { readonly column: 'readAt' };
+                readonly relatedId: { readonly column: 'relatedId' };
+                readonly type: { readonly column: 'type' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
+          readonly PasswordResetToken: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly expiresAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly tokenHash: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly usedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'password_reset_tokens';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly expiresAt: { readonly column: 'expiresAt' };
+                readonly id: { readonly column: 'id' };
+                readonly tokenHash: { readonly column: 'tokenHash' };
+                readonly usedAt: { readonly column: 'usedAt' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
+          readonly ProgressUpdate: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly goalId: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly note: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/text@1' };
+              };
+              readonly percentage: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly typeParams: { readonly precision: 5; readonly scale: 2 };
+                };
+              };
+              readonly submittedById: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly value: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/decimal-bignumber@1';
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly comments: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Comment';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['progressUpdateId'];
+                };
+              };
+              readonly goal: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Goal';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['goalId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly submittedBy: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['submittedById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'progress_updates';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly goalId: { readonly column: 'goalId' };
+                readonly id: { readonly column: 'id' };
+                readonly note: { readonly column: 'note' };
+                readonly percentage: { readonly column: 'percentage' };
+                readonly submittedById: { readonly column: 'submittedById' };
+                readonly value: { readonly column: 'value' };
+              };
+            };
+          };
+          readonly User: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly discoveryOptIn: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/boolean@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly emailNotifications: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/boolean@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly passwordHash: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly theme: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly timezone: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly comments: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Comment';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['authorId'];
+                };
+              };
+              readonly goals: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Goal';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['ownerId'];
+                };
+              };
+              readonly invitationsReceived: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'GroupInvitation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['inviteeId'];
+                };
+              };
+              readonly invitationsSent: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'GroupInvitation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['inviterId'];
+                };
+              };
+              readonly ledGroups: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Group';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['leaderId'];
+                };
+              };
+              readonly memberships: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'GroupMembership';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly messagesReceived: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'IntroductoryMessage';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['recipientId'];
+                };
+              };
+              readonly messagesSent: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'IntroductoryMessage';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['senderId'];
+                };
+              };
+              readonly notifications: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'Notification';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly progressUpdates: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'ProgressUpdate';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['submittedById'];
+                };
+              };
+              readonly resetTokens: {
+                readonly to: {
+                  readonly namespace: 'unbound' & NamespaceId;
+                  readonly model: 'PasswordResetToken';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'users';
+              readonly namespaceId: 'unbound';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly discoveryOptIn: { readonly column: 'discoveryOptIn' };
+                readonly email: { readonly column: 'email' };
+                readonly emailNotifications: { readonly column: 'emailNotifications' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly passwordHash: { readonly column: 'passwordHash' };
+                readonly theme: { readonly column: 'theme' };
+                readonly timezone: { readonly column: 'timezone' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+        };
+        readonly enum: {
+          readonly GoalStatus: {
+            readonly codecId: 'mysql/text@1';
+            readonly members: readonly [
+              { readonly name: 'NOT_STARTED'; readonly value: 'NOT_STARTED' },
+              { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
+              { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+            ];
+          };
+          readonly GroupRole: {
+            readonly codecId: 'mysql/text@1';
+            readonly members: readonly [
+              { readonly name: 'LEADER'; readonly value: 'LEADER' },
+              { readonly name: 'MEMBER'; readonly value: 'MEMBER' },
+            ];
+          };
+          readonly InvitationStatus: {
+            readonly codecId: 'mysql/text@1';
+            readonly members: readonly [
+              { readonly name: 'PENDING'; readonly value: 'PENDING' },
+              { readonly name: 'ACCEPTED'; readonly value: 'ACCEPTED' },
+              { readonly name: 'DECLINED'; readonly value: 'DECLINED' },
+            ];
+          };
+          readonly NotificationType: {
+            readonly codecId: 'mysql/text@1';
+            readonly members: readonly [
+              { readonly name: 'MONTHLY_REMINDER'; readonly value: 'MONTHLY_REMINDER' },
+              { readonly name: 'GROUP_INVITATION'; readonly value: 'GROUP_INVITATION' },
+              { readonly name: 'NEW_COMMENT'; readonly value: 'NEW_COMMENT' },
+              { readonly name: 'WRAP_UP_READY'; readonly value: 'WRAP_UP_READY' },
+            ];
+          };
+          readonly TrackingMethod: {
+            readonly codecId: 'mysql/text@1';
+            readonly members: readonly [
+              { readonly name: 'MILESTONE'; readonly value: 'MILESTONE' },
+              { readonly name: 'NUMERIC'; readonly value: 'NUMERIC' },
+              { readonly name: 'PERCENTAGE'; readonly value: 'PERCENTAGE' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly GoalStatus: readonly [
+            { readonly name: 'NOT_STARTED'; readonly value: 'NOT_STARTED' },
+            { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
+            { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+          ];
+          readonly GroupRole: readonly [
+            { readonly name: 'LEADER'; readonly value: 'LEADER' },
+            { readonly name: 'MEMBER'; readonly value: 'MEMBER' },
+          ];
+          readonly InvitationStatus: readonly [
+            { readonly name: 'PENDING'; readonly value: 'PENDING' },
+            { readonly name: 'ACCEPTED'; readonly value: 'ACCEPTED' },
+            { readonly name: 'DECLINED'; readonly value: 'DECLINED' },
+          ];
+          readonly NotificationType: readonly [
+            { readonly name: 'MONTHLY_REMINDER'; readonly value: 'MONTHLY_REMINDER' },
+            { readonly name: 'GROUP_INVITATION'; readonly value: 'GROUP_INVITATION' },
+            { readonly name: 'NEW_COMMENT'; readonly value: 'NEW_COMMENT' },
+            { readonly name: 'WRAP_UP_READY'; readonly value: 'WRAP_UP_READY' },
+          ];
+          readonly TrackingMethod: readonly [
+            { readonly name: 'MILESTONE'; readonly value: 'MILESTONE' },
+            { readonly name: 'NUMERIC'; readonly value: 'NUMERIC' },
+            { readonly name: 'PERCENTAGE'; readonly value: 'PERCENTAGE' },
+          ];
         };
       };
     };
@@ -387,6 +2985,216 @@ type ContractBase = Omit<
     'conn.interactiveTransactions' | 'db.defaultInInsert' | 'db.jsonAgg'
   )[];
   readonly extensions: {};
+  readonly execution: {
+    readonly executionHash: ExecutionHash;
+    readonly mutations: {
+      readonly defaults: readonly [
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'comments';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'comments';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'goals';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'goals';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'goals';
+            readonly field: 'updatedAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'group_invitations';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'group_invitations';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'group_memberships';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'group_memberships';
+            readonly field: 'joinedAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'introductory_messages';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'introductory_messages';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'milestones';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'milestones';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'notifications';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'notifications';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'password_reset_tokens';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'password_reset_tokens';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'progress_updates';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'progress_updates';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'user_groups';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'user_groups';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'user_groups';
+            readonly field: 'updatedAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'users';
+            readonly field: 'createdAt';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'users';
+            readonly field: 'id';
+            readonly namespace: 'unbound';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'users';
+            readonly field: 'updatedAt';
+            readonly namespace: 'unbound';
+          };
+        },
+      ];
+    };
+  };
   readonly meta: {};
   readonly profileHash: ProfileHash;
 };

@@ -1,0 +1,2560 @@
+[
+  {
+    "id": "table.comments",
+    "label": "Create table comments",
+    "summary": "Creates table comments with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "comments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"comments\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "comments"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"comments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"comments\"",
+        "sql": "CREATE TABLE `comments` (\n  `authorId` varchar(191) NOT NULL,\n  `content` text NOT NULL,\n  `createdAt` datetime(3) NOT NULL,\n  `editedAt` datetime(3),\n  `id` varchar(191) NOT NULL,\n  `progressUpdateId` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"comments\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "comments"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"comments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.goals",
+    "label": "Create table goals",
+    "summary": "Creates table goals with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"goals\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "goals"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"goals\"",
+        "sql": "CREATE TABLE `goals` (\n  `category` varchar(191) NOT NULL,\n  `completedAt` datetime(3),\n  `createdAt` datetime(3) NOT NULL,\n  `currentValue` decimal(12,2),\n  `deletedAt` datetime(3),\n  `description` text,\n  `groupId` varchar(191),\n  `id` varchar(191) NOT NULL,\n  `ownerId` varchar(191) NOT NULL,\n  `progress` decimal(5,2) NOT NULL DEFAULT '0',\n  `sourceGoalId` varchar(191),\n  `startDate` date NOT NULL,\n  `status` text NOT NULL DEFAULT ('NOT_STARTED'),\n  `targetDate` date NOT NULL,\n  `targetValue` decimal(12,2),\n  `title` varchar(191) NOT NULL,\n  `trackingMethod` text NOT NULL,\n  `updatedAt` datetime(3) NOT NULL,\n  `year` int NOT NULL,\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"goals\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "goals"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.group_invitations",
+    "label": "Create table group_invitations",
+    "summary": "Creates table group_invitations with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"group_invitations\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "group_invitations"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"group_invitations\"",
+        "sql": "CREATE TABLE `group_invitations` (\n  `createdAt` datetime(3) NOT NULL,\n  `groupId` varchar(191) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `inviteeId` varchar(191) NOT NULL,\n  `inviterId` varchar(191) NOT NULL,\n  `respondedAt` datetime(3),\n  `status` text NOT NULL DEFAULT ('PENDING'),\n  PRIMARY KEY (`id`),\n  CONSTRAINT `group_invitations_groupId_inviteeId_key` UNIQUE (`groupId`, `inviteeId`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"group_invitations\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "group_invitations"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.group_memberships",
+    "label": "Create table group_memberships",
+    "summary": "Creates table group_memberships with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "group_memberships"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"group_memberships\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "group_memberships"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"group_memberships\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"group_memberships\"",
+        "sql": "CREATE TABLE `group_memberships` (\n  `groupId` varchar(191) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `joinedAt` datetime(3) NOT NULL,\n  `role` text NOT NULL DEFAULT ('MEMBER'),\n  `userId` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `group_memberships_groupId_userId_key` UNIQUE (`groupId`, `userId`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"group_memberships\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "group_memberships"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"group_memberships\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.introductory_messages",
+    "label": "Create table introductory_messages",
+    "summary": "Creates table introductory_messages with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "introductory_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"introductory_messages\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "introductory_messages"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"introductory_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"introductory_messages\"",
+        "sql": "CREATE TABLE `introductory_messages` (\n  `content` text NOT NULL,\n  `createdAt` datetime(3) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `pairKey` varchar(191) NOT NULL,\n  `recipientId` varchar(191) NOT NULL,\n  `senderId` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `introductory_messages_pairKey_key` UNIQUE (`pairKey`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"introductory_messages\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "introductory_messages"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"introductory_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.milestones",
+    "label": "Create table milestones",
+    "summary": "Creates table milestones with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "milestones"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"milestones\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "milestones"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"milestones\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"milestones\"",
+        "sql": "CREATE TABLE `milestones` (\n  `completedAt` datetime(3),\n  `createdAt` datetime(3) NOT NULL,\n  `goalId` varchar(191) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `position` int NOT NULL,\n  `title` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"milestones\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "milestones"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"milestones\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.notifications",
+    "label": "Create table notifications",
+    "summary": "Creates table notifications with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "notifications"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"notifications\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "notifications"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"notifications\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"notifications\"",
+        "sql": "CREATE TABLE `notifications` (\n  `createdAt` datetime(3) NOT NULL,\n  `dedupeKey` varchar(191),\n  `id` varchar(191) NOT NULL,\n  `message` text NOT NULL,\n  `readAt` datetime(3),\n  `relatedId` varchar(191),\n  `type` text NOT NULL,\n  `userId` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `notifications_dedupeKey_key` UNIQUE (`dedupeKey`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"notifications\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "notifications"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"notifications\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.password_reset_tokens",
+    "label": "Create table password_reset_tokens",
+    "summary": "Creates table password_reset_tokens with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "password_reset_tokens"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"password_reset_tokens\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "password_reset_tokens"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"password_reset_tokens\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"password_reset_tokens\"",
+        "sql": "CREATE TABLE `password_reset_tokens` (\n  `createdAt` datetime(3) NOT NULL,\n  `expiresAt` datetime(3) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `tokenHash` varchar(191) NOT NULL,\n  `usedAt` datetime(3),\n  `userId` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `password_reset_tokens_tokenHash_key` UNIQUE (`tokenHash`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"password_reset_tokens\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "password_reset_tokens"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"password_reset_tokens\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.progress_updates",
+    "label": "Create table progress_updates",
+    "summary": "Creates table progress_updates with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "progress_updates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"progress_updates\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "progress_updates"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"progress_updates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"progress_updates\"",
+        "sql": "CREATE TABLE `progress_updates` (\n  `createdAt` datetime(3) NOT NULL,\n  `goalId` varchar(191) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `note` text,\n  `percentage` decimal(5,2) NOT NULL,\n  `submittedById` varchar(191) NOT NULL,\n  `value` decimal(12,2),\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"progress_updates\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "progress_updates"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"progress_updates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.user_groups",
+    "label": "Create table user_groups",
+    "summary": "Creates table user_groups with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "user_groups"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"user_groups\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "user_groups"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"user_groups\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"user_groups\"",
+        "sql": "CREATE TABLE `user_groups` (\n  `createdAt` datetime(3) NOT NULL,\n  `description` text,\n  `id` varchar(191) NOT NULL,\n  `leaderId` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `updatedAt` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"user_groups\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "user_groups"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"user_groups\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.users",
+    "label": "Create table users",
+    "summary": "Creates table users with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "table",
+        "name": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"users\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "users"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"users\"",
+        "sql": "CREATE TABLE `users` (\n  `createdAt` datetime(3) NOT NULL,\n  `discoveryOptIn` tinyint(1) NOT NULL DEFAULT 0,\n  `email` varchar(191) NOT NULL,\n  `emailNotifications` tinyint(1) NOT NULL DEFAULT 0,\n  `id` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `passwordHash` varchar(191) NOT NULL,\n  `theme` varchar(191) NOT NULL DEFAULT 'light',\n  `timezone` varchar(191) NOT NULL DEFAULT 'Africa/Blantyre',\n  `updatedAt` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `users_email_key` UNIQUE (`email`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"users\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "users"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"users\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.comments.comments_authorId_idx_e47547ed",
+    "label": "Create index comments_authorId_idx_e47547ed on comments",
+    "summary": "Creates index comments_authorId_idx_e47547ed on comments",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "comments_authorId_idx_e47547ed",
+        "table": "comments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"comments_authorId_idx_e47547ed\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "comments",
+          "comments_authorId_idx_e47547ed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"comments_authorId_idx_e47547ed\" on \"comments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"comments_authorId_idx_e47547ed\"",
+        "sql": "CREATE INDEX `comments_authorId_idx_e47547ed` ON `comments` (`authorId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"comments_authorId_idx_e47547ed\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "comments",
+          "comments_authorId_idx_e47547ed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"comments_authorId_idx_e47547ed\" on \"comments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.comments.comments_progressUpdateId_idx_cc3fcbe3",
+    "label": "Create index comments_progressUpdateId_idx_cc3fcbe3 on comments",
+    "summary": "Creates index comments_progressUpdateId_idx_cc3fcbe3 on comments",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "comments_progressUpdateId_idx_cc3fcbe3",
+        "table": "comments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"comments_progressUpdateId_idx_cc3fcbe3\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "comments",
+          "comments_progressUpdateId_idx_cc3fcbe3"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"comments_progressUpdateId_idx_cc3fcbe3\" on \"comments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"comments_progressUpdateId_idx_cc3fcbe3\"",
+        "sql": "CREATE INDEX `comments_progressUpdateId_idx_cc3fcbe3` ON `comments` (`progressUpdateId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"comments_progressUpdateId_idx_cc3fcbe3\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "comments",
+          "comments_progressUpdateId_idx_cc3fcbe3"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"comments_progressUpdateId_idx_cc3fcbe3\" on \"comments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.goals.goals_category_idx_f2600f8e",
+    "label": "Create index goals_category_idx_f2600f8e on goals",
+    "summary": "Creates index goals_category_idx_f2600f8e on goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "goals_category_idx_f2600f8e",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"goals_category_idx_f2600f8e\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_category_idx_f2600f8e"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"goals_category_idx_f2600f8e\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"goals_category_idx_f2600f8e\"",
+        "sql": "CREATE INDEX `goals_category_idx_f2600f8e` ON `goals` (`category`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"goals_category_idx_f2600f8e\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_category_idx_f2600f8e"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"goals_category_idx_f2600f8e\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.goals.goals_deletedAt_idx_a39f721c",
+    "label": "Create index goals_deletedAt_idx_a39f721c on goals",
+    "summary": "Creates index goals_deletedAt_idx_a39f721c on goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "goals_deletedAt_idx_a39f721c",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"goals_deletedAt_idx_a39f721c\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_deletedAt_idx_a39f721c"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"goals_deletedAt_idx_a39f721c\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"goals_deletedAt_idx_a39f721c\"",
+        "sql": "CREATE INDEX `goals_deletedAt_idx_a39f721c` ON `goals` (`deletedAt`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"goals_deletedAt_idx_a39f721c\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_deletedAt_idx_a39f721c"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"goals_deletedAt_idx_a39f721c\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.goals.goals_groupId_idx_e2fb5578",
+    "label": "Create index goals_groupId_idx_e2fb5578 on goals",
+    "summary": "Creates index goals_groupId_idx_e2fb5578 on goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "goals_groupId_idx_e2fb5578",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"goals_groupId_idx_e2fb5578\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_groupId_idx_e2fb5578"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"goals_groupId_idx_e2fb5578\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"goals_groupId_idx_e2fb5578\"",
+        "sql": "CREATE INDEX `goals_groupId_idx_e2fb5578` ON `goals` (`groupId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"goals_groupId_idx_e2fb5578\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_groupId_idx_e2fb5578"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"goals_groupId_idx_e2fb5578\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.goals.goals_ownerId_idx_e2d0c1ef",
+    "label": "Create index goals_ownerId_idx_e2d0c1ef on goals",
+    "summary": "Creates index goals_ownerId_idx_e2d0c1ef on goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "goals_ownerId_idx_e2d0c1ef",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"goals_ownerId_idx_e2d0c1ef\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_ownerId_idx_e2d0c1ef"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"goals_ownerId_idx_e2d0c1ef\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"goals_ownerId_idx_e2d0c1ef\"",
+        "sql": "CREATE INDEX `goals_ownerId_idx_e2d0c1ef` ON `goals` (`ownerId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"goals_ownerId_idx_e2d0c1ef\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_ownerId_idx_e2d0c1ef"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"goals_ownerId_idx_e2d0c1ef\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.goals.goals_ownerId_year_idx_9aba8f98",
+    "label": "Create index goals_ownerId_year_idx_9aba8f98 on goals",
+    "summary": "Creates index goals_ownerId_year_idx_9aba8f98 on goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "goals_ownerId_year_idx_9aba8f98",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"goals_ownerId_year_idx_9aba8f98\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_ownerId_year_idx_9aba8f98"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"goals_ownerId_year_idx_9aba8f98\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"goals_ownerId_year_idx_9aba8f98\"",
+        "sql": "CREATE INDEX `goals_ownerId_year_idx_9aba8f98` ON `goals` (`ownerId`, `year`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"goals_ownerId_year_idx_9aba8f98\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_ownerId_year_idx_9aba8f98"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"goals_ownerId_year_idx_9aba8f98\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.goals.goals_sourceGoalId_idx_20bfe6ca",
+    "label": "Create index goals_sourceGoalId_idx_20bfe6ca on goals",
+    "summary": "Creates index goals_sourceGoalId_idx_20bfe6ca on goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "goals_sourceGoalId_idx_20bfe6ca",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"goals_sourceGoalId_idx_20bfe6ca\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_sourceGoalId_idx_20bfe6ca"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"goals_sourceGoalId_idx_20bfe6ca\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"goals_sourceGoalId_idx_20bfe6ca\"",
+        "sql": "CREATE INDEX `goals_sourceGoalId_idx_20bfe6ca` ON `goals` (`sourceGoalId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"goals_sourceGoalId_idx_20bfe6ca\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_sourceGoalId_idx_20bfe6ca"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"goals_sourceGoalId_idx_20bfe6ca\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.group_invitations.group_invitations_groupId_idx_e2fb5578",
+    "label": "Create index group_invitations_groupId_idx_e2fb5578 on group_invitations",
+    "summary": "Creates index group_invitations_groupId_idx_e2fb5578 on group_invitations",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "group_invitations_groupId_idx_e2fb5578",
+        "table": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"group_invitations_groupId_idx_e2fb5578\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_groupId_idx_e2fb5578"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"group_invitations_groupId_idx_e2fb5578\" on \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"group_invitations_groupId_idx_e2fb5578\"",
+        "sql": "CREATE INDEX `group_invitations_groupId_idx_e2fb5578` ON `group_invitations` (`groupId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"group_invitations_groupId_idx_e2fb5578\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_groupId_idx_e2fb5578"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"group_invitations_groupId_idx_e2fb5578\" on \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.group_invitations.group_invitations_inviteeId_idx_3a8b78f7",
+    "label": "Create index group_invitations_inviteeId_idx_3a8b78f7 on group_invitations",
+    "summary": "Creates index group_invitations_inviteeId_idx_3a8b78f7 on group_invitations",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "group_invitations_inviteeId_idx_3a8b78f7",
+        "table": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"group_invitations_inviteeId_idx_3a8b78f7\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviteeId_idx_3a8b78f7"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"group_invitations_inviteeId_idx_3a8b78f7\" on \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"group_invitations_inviteeId_idx_3a8b78f7\"",
+        "sql": "CREATE INDEX `group_invitations_inviteeId_idx_3a8b78f7` ON `group_invitations` (`inviteeId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"group_invitations_inviteeId_idx_3a8b78f7\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviteeId_idx_3a8b78f7"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"group_invitations_inviteeId_idx_3a8b78f7\" on \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.group_invitations.group_invitations_inviterId_idx_c2d8c6d6",
+    "label": "Create index group_invitations_inviterId_idx_c2d8c6d6 on group_invitations",
+    "summary": "Creates index group_invitations_inviterId_idx_c2d8c6d6 on group_invitations",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "group_invitations_inviterId_idx_c2d8c6d6",
+        "table": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"group_invitations_inviterId_idx_c2d8c6d6\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviterId_idx_c2d8c6d6"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"group_invitations_inviterId_idx_c2d8c6d6\" on \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"group_invitations_inviterId_idx_c2d8c6d6\"",
+        "sql": "CREATE INDEX `group_invitations_inviterId_idx_c2d8c6d6` ON `group_invitations` (`inviterId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"group_invitations_inviterId_idx_c2d8c6d6\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviterId_idx_c2d8c6d6"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"group_invitations_inviterId_idx_c2d8c6d6\" on \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.group_memberships.group_memberships_groupId_idx_e2fb5578",
+    "label": "Create index group_memberships_groupId_idx_e2fb5578 on group_memberships",
+    "summary": "Creates index group_memberships_groupId_idx_e2fb5578 on group_memberships",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "group_memberships_groupId_idx_e2fb5578",
+        "table": "group_memberships"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"group_memberships_groupId_idx_e2fb5578\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_groupId_idx_e2fb5578"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"group_memberships_groupId_idx_e2fb5578\" on \"group_memberships\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"group_memberships_groupId_idx_e2fb5578\"",
+        "sql": "CREATE INDEX `group_memberships_groupId_idx_e2fb5578` ON `group_memberships` (`groupId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"group_memberships_groupId_idx_e2fb5578\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_groupId_idx_e2fb5578"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"group_memberships_groupId_idx_e2fb5578\" on \"group_memberships\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.group_memberships.group_memberships_userId_idx_a489d58a",
+    "label": "Create index group_memberships_userId_idx_a489d58a on group_memberships",
+    "summary": "Creates index group_memberships_userId_idx_a489d58a on group_memberships",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "group_memberships_userId_idx_a489d58a",
+        "table": "group_memberships"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"group_memberships_userId_idx_a489d58a\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"group_memberships_userId_idx_a489d58a\" on \"group_memberships\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"group_memberships_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX `group_memberships_userId_idx_a489d58a` ON `group_memberships` (`userId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"group_memberships_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"group_memberships_userId_idx_a489d58a\" on \"group_memberships\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.introductory_messages.introductory_messages_recipientId_idx_c9527cf8",
+    "label": "Create index introductory_messages_recipientId_idx_c9527cf8 on introductory_messages",
+    "summary": "Creates index introductory_messages_recipientId_idx_c9527cf8 on introductory_messages",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "introductory_messages_recipientId_idx_c9527cf8",
+        "table": "introductory_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"introductory_messages_recipientId_idx_c9527cf8\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_recipientId_idx_c9527cf8"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"introductory_messages_recipientId_idx_c9527cf8\" on \"introductory_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"introductory_messages_recipientId_idx_c9527cf8\"",
+        "sql": "CREATE INDEX `introductory_messages_recipientId_idx_c9527cf8` ON `introductory_messages` (`recipientId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"introductory_messages_recipientId_idx_c9527cf8\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_recipientId_idx_c9527cf8"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"introductory_messages_recipientId_idx_c9527cf8\" on \"introductory_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.introductory_messages.introductory_messages_senderId_idx_4689c490",
+    "label": "Create index introductory_messages_senderId_idx_4689c490 on introductory_messages",
+    "summary": "Creates index introductory_messages_senderId_idx_4689c490 on introductory_messages",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "introductory_messages_senderId_idx_4689c490",
+        "table": "introductory_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"introductory_messages_senderId_idx_4689c490\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_senderId_idx_4689c490"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"introductory_messages_senderId_idx_4689c490\" on \"introductory_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"introductory_messages_senderId_idx_4689c490\"",
+        "sql": "CREATE INDEX `introductory_messages_senderId_idx_4689c490` ON `introductory_messages` (`senderId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"introductory_messages_senderId_idx_4689c490\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_senderId_idx_4689c490"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"introductory_messages_senderId_idx_4689c490\" on \"introductory_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.milestones.milestones_goalId_idx_8733343e",
+    "label": "Create index milestones_goalId_idx_8733343e on milestones",
+    "summary": "Creates index milestones_goalId_idx_8733343e on milestones",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "milestones_goalId_idx_8733343e",
+        "table": "milestones"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"milestones_goalId_idx_8733343e\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "milestones",
+          "milestones_goalId_idx_8733343e"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"milestones_goalId_idx_8733343e\" on \"milestones\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"milestones_goalId_idx_8733343e\"",
+        "sql": "CREATE INDEX `milestones_goalId_idx_8733343e` ON `milestones` (`goalId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"milestones_goalId_idx_8733343e\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "milestones",
+          "milestones_goalId_idx_8733343e"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"milestones_goalId_idx_8733343e\" on \"milestones\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.milestones.milestones_goalId_position_idx_dadd7f72",
+    "label": "Create index milestones_goalId_position_idx_dadd7f72 on milestones",
+    "summary": "Creates index milestones_goalId_position_idx_dadd7f72 on milestones",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "milestones_goalId_position_idx_dadd7f72",
+        "table": "milestones"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"milestones_goalId_position_idx_dadd7f72\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "milestones",
+          "milestones_goalId_position_idx_dadd7f72"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"milestones_goalId_position_idx_dadd7f72\" on \"milestones\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"milestones_goalId_position_idx_dadd7f72\"",
+        "sql": "CREATE INDEX `milestones_goalId_position_idx_dadd7f72` ON `milestones` (`goalId`, `position`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"milestones_goalId_position_idx_dadd7f72\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "milestones",
+          "milestones_goalId_position_idx_dadd7f72"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"milestones_goalId_position_idx_dadd7f72\" on \"milestones\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.notifications.notifications_userId_idx_a489d58a",
+    "label": "Create index notifications_userId_idx_a489d58a on notifications",
+    "summary": "Creates index notifications_userId_idx_a489d58a on notifications",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "notifications_userId_idx_a489d58a",
+        "table": "notifications"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"notifications_userId_idx_a489d58a\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "notifications",
+          "notifications_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"notifications_userId_idx_a489d58a\" on \"notifications\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"notifications_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX `notifications_userId_idx_a489d58a` ON `notifications` (`userId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"notifications_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "notifications",
+          "notifications_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"notifications_userId_idx_a489d58a\" on \"notifications\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.notifications.notifications_userId_readAt_idx_8bd92969",
+    "label": "Create index notifications_userId_readAt_idx_8bd92969 on notifications",
+    "summary": "Creates index notifications_userId_readAt_idx_8bd92969 on notifications",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "notifications_userId_readAt_idx_8bd92969",
+        "table": "notifications"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"notifications_userId_readAt_idx_8bd92969\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "notifications",
+          "notifications_userId_readAt_idx_8bd92969"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"notifications_userId_readAt_idx_8bd92969\" on \"notifications\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"notifications_userId_readAt_idx_8bd92969\"",
+        "sql": "CREATE INDEX `notifications_userId_readAt_idx_8bd92969` ON `notifications` (`userId`, `readAt`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"notifications_userId_readAt_idx_8bd92969\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "notifications",
+          "notifications_userId_readAt_idx_8bd92969"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"notifications_userId_readAt_idx_8bd92969\" on \"notifications\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.password_reset_tokens.password_reset_tokens_userId_idx_a489d58a",
+    "label": "Create index password_reset_tokens_userId_idx_a489d58a on password_reset_tokens",
+    "summary": "Creates index password_reset_tokens_userId_idx_a489d58a on password_reset_tokens",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "password_reset_tokens_userId_idx_a489d58a",
+        "table": "password_reset_tokens"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"password_reset_tokens_userId_idx_a489d58a\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "password_reset_tokens",
+          "password_reset_tokens_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"password_reset_tokens_userId_idx_a489d58a\" on \"password_reset_tokens\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"password_reset_tokens_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX `password_reset_tokens_userId_idx_a489d58a` ON `password_reset_tokens` (`userId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"password_reset_tokens_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "password_reset_tokens",
+          "password_reset_tokens_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"password_reset_tokens_userId_idx_a489d58a\" on \"password_reset_tokens\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.progress_updates.progress_updates_goalId_createdAt_idx_5bc5b4c0",
+    "label": "Create index progress_updates_goalId_createdAt_idx_5bc5b4c0 on progress_updates",
+    "summary": "Creates index progress_updates_goalId_createdAt_idx_5bc5b4c0 on progress_updates",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "progress_updates_goalId_createdAt_idx_5bc5b4c0",
+        "table": "progress_updates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"progress_updates_goalId_createdAt_idx_5bc5b4c0\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_goalId_createdAt_idx_5bc5b4c0"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"progress_updates_goalId_createdAt_idx_5bc5b4c0\" on \"progress_updates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"progress_updates_goalId_createdAt_idx_5bc5b4c0\"",
+        "sql": "CREATE INDEX `progress_updates_goalId_createdAt_idx_5bc5b4c0` ON `progress_updates` (`goalId`, `createdAt`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"progress_updates_goalId_createdAt_idx_5bc5b4c0\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_goalId_createdAt_idx_5bc5b4c0"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"progress_updates_goalId_createdAt_idx_5bc5b4c0\" on \"progress_updates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.progress_updates.progress_updates_goalId_idx_8733343e",
+    "label": "Create index progress_updates_goalId_idx_8733343e on progress_updates",
+    "summary": "Creates index progress_updates_goalId_idx_8733343e on progress_updates",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "progress_updates_goalId_idx_8733343e",
+        "table": "progress_updates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"progress_updates_goalId_idx_8733343e\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_goalId_idx_8733343e"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"progress_updates_goalId_idx_8733343e\" on \"progress_updates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"progress_updates_goalId_idx_8733343e\"",
+        "sql": "CREATE INDEX `progress_updates_goalId_idx_8733343e` ON `progress_updates` (`goalId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"progress_updates_goalId_idx_8733343e\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_goalId_idx_8733343e"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"progress_updates_goalId_idx_8733343e\" on \"progress_updates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.progress_updates.progress_updates_submittedById_idx_89341c73",
+    "label": "Create index progress_updates_submittedById_idx_89341c73 on progress_updates",
+    "summary": "Creates index progress_updates_submittedById_idx_89341c73 on progress_updates",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "progress_updates_submittedById_idx_89341c73",
+        "table": "progress_updates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"progress_updates_submittedById_idx_89341c73\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_submittedById_idx_89341c73"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"progress_updates_submittedById_idx_89341c73\" on \"progress_updates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"progress_updates_submittedById_idx_89341c73\"",
+        "sql": "CREATE INDEX `progress_updates_submittedById_idx_89341c73` ON `progress_updates` (`submittedById`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"progress_updates_submittedById_idx_89341c73\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_submittedById_idx_89341c73"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"progress_updates_submittedById_idx_89341c73\" on \"progress_updates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.user_groups.user_groups_leaderId_idx_f25e7cb1",
+    "label": "Create index user_groups_leaderId_idx_f25e7cb1 on user_groups",
+    "summary": "Creates index user_groups_leaderId_idx_f25e7cb1 on user_groups",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "index",
+        "name": "user_groups_leaderId_idx_f25e7cb1",
+        "table": "user_groups"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"user_groups_leaderId_idx_f25e7cb1\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "user_groups",
+          "user_groups_leaderId_idx_f25e7cb1"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"user_groups_leaderId_idx_f25e7cb1\" on \"user_groups\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"user_groups_leaderId_idx_f25e7cb1\"",
+        "sql": "CREATE INDEX `user_groups_leaderId_idx_f25e7cb1` ON `user_groups` (`leaderId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"user_groups_leaderId_idx_f25e7cb1\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "user_groups",
+          "user_groups_leaderId_idx_f25e7cb1"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"user_groups_leaderId_idx_f25e7cb1\" on \"user_groups\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.comments.comments_authorId_fkey",
+    "label": "Add foreign key comments_authorId_fkey on comments",
+    "summary": "Adds foreign key comments_authorId_fkey on comments referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "comments_authorId_fkey",
+        "table": "comments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"comments_authorId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "comments",
+          "comments_authorId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"comments_authorId_fkey\" on \"comments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"comments_authorId_fkey\"",
+        "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_authorId_fkey` FOREIGN KEY (`authorId`) REFERENCES `users` (`id`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"comments_authorId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "comments",
+          "comments_authorId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"comments_authorId_fkey\" on \"comments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.comments.comments_progressUpdateId_fkey",
+    "label": "Add foreign key comments_progressUpdateId_fkey on comments",
+    "summary": "Adds foreign key comments_progressUpdateId_fkey on comments referencing progress_updates",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "comments_progressUpdateId_fkey",
+        "table": "comments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"comments_progressUpdateId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "comments",
+          "comments_progressUpdateId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"comments_progressUpdateId_fkey\" on \"comments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"comments_progressUpdateId_fkey\"",
+        "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_progressUpdateId_fkey` FOREIGN KEY (`progressUpdateId`) REFERENCES `progress_updates` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"comments_progressUpdateId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "comments",
+          "comments_progressUpdateId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"comments_progressUpdateId_fkey\" on \"comments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.goals.goals_groupId_fkey",
+    "label": "Add foreign key goals_groupId_fkey on goals",
+    "summary": "Adds foreign key goals_groupId_fkey on goals referencing user_groups",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "goals_groupId_fkey",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"goals_groupId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_groupId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"goals_groupId_fkey\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"goals_groupId_fkey\"",
+        "sql": "ALTER TABLE `goals` ADD CONSTRAINT `goals_groupId_fkey` FOREIGN KEY (`groupId`) REFERENCES `user_groups` (`id`) ON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"goals_groupId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_groupId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"goals_groupId_fkey\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.goals.goals_ownerId_fkey",
+    "label": "Add foreign key goals_ownerId_fkey on goals",
+    "summary": "Adds foreign key goals_ownerId_fkey on goals referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "goals_ownerId_fkey",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"goals_ownerId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_ownerId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"goals_ownerId_fkey\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"goals_ownerId_fkey\"",
+        "sql": "ALTER TABLE `goals` ADD CONSTRAINT `goals_ownerId_fkey` FOREIGN KEY (`ownerId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"goals_ownerId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_ownerId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"goals_ownerId_fkey\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.goals.goals_sourceGoalId_fkey",
+    "label": "Add foreign key goals_sourceGoalId_fkey on goals",
+    "summary": "Adds foreign key goals_sourceGoalId_fkey on goals referencing goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "goals_sourceGoalId_fkey",
+        "table": "goals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"goals_sourceGoalId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "goals",
+          "goals_sourceGoalId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"goals_sourceGoalId_fkey\" on \"goals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"goals_sourceGoalId_fkey\"",
+        "sql": "ALTER TABLE `goals` ADD CONSTRAINT `goals_sourceGoalId_fkey` FOREIGN KEY (`sourceGoalId`) REFERENCES `goals` (`id`) ON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"goals_sourceGoalId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "goals",
+          "goals_sourceGoalId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"goals_sourceGoalId_fkey\" on \"goals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.group_invitations.group_invitations_groupId_fkey",
+    "label": "Add foreign key group_invitations_groupId_fkey on group_invitations",
+    "summary": "Adds foreign key group_invitations_groupId_fkey on group_invitations referencing user_groups",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "group_invitations_groupId_fkey",
+        "table": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"group_invitations_groupId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_groupId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"group_invitations_groupId_fkey\" on \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"group_invitations_groupId_fkey\"",
+        "sql": "ALTER TABLE `group_invitations` ADD CONSTRAINT `group_invitations_groupId_fkey` FOREIGN KEY (`groupId`) REFERENCES `user_groups` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"group_invitations_groupId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_groupId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"group_invitations_groupId_fkey\" on \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.group_invitations.group_invitations_inviteeId_fkey",
+    "label": "Add foreign key group_invitations_inviteeId_fkey on group_invitations",
+    "summary": "Adds foreign key group_invitations_inviteeId_fkey on group_invitations referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "group_invitations_inviteeId_fkey",
+        "table": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"group_invitations_inviteeId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviteeId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"group_invitations_inviteeId_fkey\" on \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"group_invitations_inviteeId_fkey\"",
+        "sql": "ALTER TABLE `group_invitations` ADD CONSTRAINT `group_invitations_inviteeId_fkey` FOREIGN KEY (`inviteeId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"group_invitations_inviteeId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviteeId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"group_invitations_inviteeId_fkey\" on \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.group_invitations.group_invitations_inviterId_fkey",
+    "label": "Add foreign key group_invitations_inviterId_fkey on group_invitations",
+    "summary": "Adds foreign key group_invitations_inviterId_fkey on group_invitations referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "group_invitations_inviterId_fkey",
+        "table": "group_invitations"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"group_invitations_inviterId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviterId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"group_invitations_inviterId_fkey\" on \"group_invitations\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"group_invitations_inviterId_fkey\"",
+        "sql": "ALTER TABLE `group_invitations` ADD CONSTRAINT `group_invitations_inviterId_fkey` FOREIGN KEY (`inviterId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"group_invitations_inviterId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "group_invitations",
+          "group_invitations_inviterId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"group_invitations_inviterId_fkey\" on \"group_invitations\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.group_memberships.group_memberships_groupId_fkey",
+    "label": "Add foreign key group_memberships_groupId_fkey on group_memberships",
+    "summary": "Adds foreign key group_memberships_groupId_fkey on group_memberships referencing user_groups",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "group_memberships_groupId_fkey",
+        "table": "group_memberships"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"group_memberships_groupId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_groupId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"group_memberships_groupId_fkey\" on \"group_memberships\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"group_memberships_groupId_fkey\"",
+        "sql": "ALTER TABLE `group_memberships` ADD CONSTRAINT `group_memberships_groupId_fkey` FOREIGN KEY (`groupId`) REFERENCES `user_groups` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"group_memberships_groupId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_groupId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"group_memberships_groupId_fkey\" on \"group_memberships\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.group_memberships.group_memberships_userId_fkey",
+    "label": "Add foreign key group_memberships_userId_fkey on group_memberships",
+    "summary": "Adds foreign key group_memberships_userId_fkey on group_memberships referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "group_memberships_userId_fkey",
+        "table": "group_memberships"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"group_memberships_userId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"group_memberships_userId_fkey\" on \"group_memberships\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"group_memberships_userId_fkey\"",
+        "sql": "ALTER TABLE `group_memberships` ADD CONSTRAINT `group_memberships_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"group_memberships_userId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "group_memberships",
+          "group_memberships_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"group_memberships_userId_fkey\" on \"group_memberships\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.introductory_messages.introductory_messages_recipientId_fkey",
+    "label": "Add foreign key introductory_messages_recipientId_fkey on introductory_messages",
+    "summary": "Adds foreign key introductory_messages_recipientId_fkey on introductory_messages referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "introductory_messages_recipientId_fkey",
+        "table": "introductory_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"introductory_messages_recipientId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_recipientId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"introductory_messages_recipientId_fkey\" on \"introductory_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"introductory_messages_recipientId_fkey\"",
+        "sql": "ALTER TABLE `introductory_messages` ADD CONSTRAINT `introductory_messages_recipientId_fkey` FOREIGN KEY (`recipientId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"introductory_messages_recipientId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_recipientId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"introductory_messages_recipientId_fkey\" on \"introductory_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.introductory_messages.introductory_messages_senderId_fkey",
+    "label": "Add foreign key introductory_messages_senderId_fkey on introductory_messages",
+    "summary": "Adds foreign key introductory_messages_senderId_fkey on introductory_messages referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "introductory_messages_senderId_fkey",
+        "table": "introductory_messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"introductory_messages_senderId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_senderId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"introductory_messages_senderId_fkey\" on \"introductory_messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"introductory_messages_senderId_fkey\"",
+        "sql": "ALTER TABLE `introductory_messages` ADD CONSTRAINT `introductory_messages_senderId_fkey` FOREIGN KEY (`senderId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"introductory_messages_senderId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "introductory_messages",
+          "introductory_messages_senderId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"introductory_messages_senderId_fkey\" on \"introductory_messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.milestones.milestones_goalId_fkey",
+    "label": "Add foreign key milestones_goalId_fkey on milestones",
+    "summary": "Adds foreign key milestones_goalId_fkey on milestones referencing goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "milestones_goalId_fkey",
+        "table": "milestones"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"milestones_goalId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "milestones",
+          "milestones_goalId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"milestones_goalId_fkey\" on \"milestones\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"milestones_goalId_fkey\"",
+        "sql": "ALTER TABLE `milestones` ADD CONSTRAINT `milestones_goalId_fkey` FOREIGN KEY (`goalId`) REFERENCES `goals` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"milestones_goalId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "milestones",
+          "milestones_goalId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"milestones_goalId_fkey\" on \"milestones\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.notifications.notifications_userId_fkey",
+    "label": "Add foreign key notifications_userId_fkey on notifications",
+    "summary": "Adds foreign key notifications_userId_fkey on notifications referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "notifications_userId_fkey",
+        "table": "notifications"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"notifications_userId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "notifications",
+          "notifications_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"notifications_userId_fkey\" on \"notifications\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"notifications_userId_fkey\"",
+        "sql": "ALTER TABLE `notifications` ADD CONSTRAINT `notifications_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"notifications_userId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "notifications",
+          "notifications_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"notifications_userId_fkey\" on \"notifications\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.password_reset_tokens.password_reset_tokens_userId_fkey",
+    "label": "Add foreign key password_reset_tokens_userId_fkey on password_reset_tokens",
+    "summary": "Adds foreign key password_reset_tokens_userId_fkey on password_reset_tokens referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "password_reset_tokens_userId_fkey",
+        "table": "password_reset_tokens"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"password_reset_tokens_userId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "password_reset_tokens",
+          "password_reset_tokens_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"password_reset_tokens_userId_fkey\" on \"password_reset_tokens\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"password_reset_tokens_userId_fkey\"",
+        "sql": "ALTER TABLE `password_reset_tokens` ADD CONSTRAINT `password_reset_tokens_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"password_reset_tokens_userId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "password_reset_tokens",
+          "password_reset_tokens_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"password_reset_tokens_userId_fkey\" on \"password_reset_tokens\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.progress_updates.progress_updates_goalId_fkey",
+    "label": "Add foreign key progress_updates_goalId_fkey on progress_updates",
+    "summary": "Adds foreign key progress_updates_goalId_fkey on progress_updates referencing goals",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "progress_updates_goalId_fkey",
+        "table": "progress_updates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"progress_updates_goalId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_goalId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"progress_updates_goalId_fkey\" on \"progress_updates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"progress_updates_goalId_fkey\"",
+        "sql": "ALTER TABLE `progress_updates` ADD CONSTRAINT `progress_updates_goalId_fkey` FOREIGN KEY (`goalId`) REFERENCES `goals` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"progress_updates_goalId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_goalId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"progress_updates_goalId_fkey\" on \"progress_updates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.progress_updates.progress_updates_submittedById_fkey",
+    "label": "Add foreign key progress_updates_submittedById_fkey on progress_updates",
+    "summary": "Adds foreign key progress_updates_submittedById_fkey on progress_updates referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "progress_updates_submittedById_fkey",
+        "table": "progress_updates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"progress_updates_submittedById_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_submittedById_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"progress_updates_submittedById_fkey\" on \"progress_updates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"progress_updates_submittedById_fkey\"",
+        "sql": "ALTER TABLE `progress_updates` ADD CONSTRAINT `progress_updates_submittedById_fkey` FOREIGN KEY (`submittedById`) REFERENCES `users` (`id`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"progress_updates_submittedById_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "progress_updates",
+          "progress_updates_submittedById_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"progress_updates_submittedById_fkey\" on \"progress_updates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.user_groups.user_groups_leaderId_fkey",
+    "label": "Add foreign key user_groups_leaderId_fkey on user_groups",
+    "summary": "Adds foreign key user_groups_leaderId_fkey on user_groups referencing users",
+    "operationClass": "additive",
+    "target": {
+      "id": "mariadb",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "user_groups_leaderId_fkey",
+        "table": "user_groups"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"user_groups_leaderId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "user_groups",
+          "user_groups_leaderId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"user_groups_leaderId_fkey\" on \"user_groups\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"user_groups_leaderId_fkey\"",
+        "sql": "ALTER TABLE `user_groups` ADD CONSTRAINT `user_groups_leaderId_fkey` FOREIGN KEY (`leaderId`) REFERENCES `users` (`id`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"user_groups_leaderId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "user_groups",
+          "user_groups_leaderId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"user_groups_leaderId_fkey\" on \"user_groups\""
+        }
+      }
+    ]
+  }
+]
